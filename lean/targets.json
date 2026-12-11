@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142132-2809-BoundedRatioOfCyclicAndAbelianCayleyHostOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $C>0$ such that\n$$\\frac{\\eta_{\\mathrm{cyc}}(G)}{\\eta(G)}\\le C$$\nfor every finite simple graph $G$?",
+          "title": "Is the ratio of minimum cyclic to abelian Cayley host orders bounded?",
+          "value": "The question asks whether restricting the host group to be cyclic can increase the minimum host order by at most a universal multiplicative factor over all finite simple graphs."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $C>0$，使得对每个有限简单图 $G$ 都有\n$$\\frac{\\eta_{\\mathrm{cyc}}(G)}{\\eta(G)}\\le C\\;?$$",
+          "title": "最小循环凯莱宿主阶数与最小阿贝尔凯莱宿主阶数之比是否有界？",
+          "value": "本题询问对所有有限简单图，限制宿主群为循环群后，最小宿主阶数的增长倍数是否有统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Nine, Problem Four, page fifteen",
+        "path": "README.md",
+        "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka posed the question in the open problems section. They report four thirds as the largest ratio in their census of connected graphs on at most seven vertices.",
+        "revision": "5dd1ede07d66e809dd8a9017e7b33e3a26e74229",
+        "sha256": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460"
+      },
+      "state": "preparing",
+      "target_digest": "adb345902d30c5f3a2f7d0c7fb52a2854f860500d03c2308501ecd8ecc31a496"
+    }
+  }
 }
