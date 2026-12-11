@@ -24,6 +24,30 @@
           "value": "本题询问对所有有限简单图，限制宿主群为循环群后，最小宿主阶数的增长倍数是否有统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group is allowed and the empty connection set yields the required host for empty and single vertex graphs. Equal vertices satisfy the biconditional because neither side expresses a loop.",
+        "correspondence": {
+          "conclusion": "The Lean target asserts that the cyclic minimum is at most a single positive natural factor times the abelian minimum for every input graph.",
+          "correspondence": "Every finite vertex set can be relabelled by an initial segment. The denominator is positive and rounding up a positive real bound preserves boundedness, so the ratio question and the natural product inequality are equivalent.",
+          "definitions": "Definitions of both minima and induced embedding are from page one. Page three provides the additive Cayley graph convention, including closure under negation and exclusion of zero.",
+          "hypotheses": "The input is any finite simple graph. Hosts use finite additive abelian groups and may be disconnected. The cyclic minimum further requires a cyclic host group.",
+          "reviewer": "site-review-zZtIS7wLwzMwT7iK6xHXZ4iin8bikWL1cGIrPxpsVJE",
+          "scope": "The source is Section Nine, Problem Four, of the first version by Rigobert Fokam Souop and Laurent Bitjoka. The census and the separate square grid theorem cover restricted classes.",
+          "source_statement": "Problem Four on page fifteen asks whether the minimum cyclic Cayley host order divided by the minimum abelian Cayley host order is bounded over finite simple graphs."
+        },
+        "dependencies": "The Lean file imports Mathlib and defines its own host predicates. The source correspondence uses Definition One dot One, the conventions and difference criterion in Section Two, and Problem Four.",
+        "domains": "The input ranges over finite simple graphs with no connectivity restriction. The abelian and cyclic candidate orders have the full domains stated in Definition One dot One.",
+        "evidence": {
+          "audit_sha256": "f0a371ad1af68aada3c3fd9061662d70672a11c8c903badb5e8f07305460cfe6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf56423caa4b7753783e53700cb292a1950d51bef75fbd48c3c5514b473b64ba"
+        },
+        "nonvacuity": "Sidon sets in sufficiently large cyclic groups give a host for every finite graph. The natural order minima are attained, and the abelian minimum is positive.",
+        "preparer": "site-publication-5dd1ede07d66e809dd8a9017e7b33e3a26e74229",
+        "reviewer": "site-review-zZtIS7wLwzMwT7iK6xHXZ4iin8bikWL1cGIrPxpsVJE",
+        "source_sha256": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460",
+        "target_digest": "adb345902d30c5f3a2f7d0c7fb52a2854f860500d03c2308501ecd8ecc31a496"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "5dd1ede07d66e809dd8a9017e7b33e3a26e74229",
         "sha256": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "adb345902d30c5f3a2f7d0c7fb52a2854f860500d03c2308501ecd8ecc31a496"
     }
   }
