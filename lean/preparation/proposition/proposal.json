@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Gamma$ be a finite abelian group written additively. A connection set $S\\subseteq\\Gamma$ satisfies $S=-S$ and $0\\notin S$. Two vertices $x,y\\in\\Gamma$ are adjacent in $\\operatorname{Cay}(\\Gamma,S)$ exactly when $x-y\\in S$. Empty connection sets and disconnected Cayley hosts are allowed.",
+      "id": "host-conventions",
+      "lean_fragment": "let isHost := fun (n : ℕ) (G : SimpleGraph (Fin n)) (A : Type)\n      (addGroup : AddCommGroup A) =>\n    letI : AddCommGroup A := addGroup\n    ∃ (S : Set A) (f : Fin n → A),\n      0 ∉ S ∧\n      (∀ x ∈ S, -x ∈ S) ∧\n      Function.Injective f ∧\n      (∀ u v : Fin n, G.Adj u v ↔ f u - f v ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding of $G$ is an injection $f\\colon V(G)\\to\\Gamma$ such that, for all distinct $u,v\\in V(G)$, the pair $u,v$ is adjacent in $G$ exactly when $f(u)-f(v)\\in S$.",
+      "id": "induced-embedding",
+      "lean_fragment": "∃ (S : Set A) (f : Fin n → A),\n      0 ∉ S ∧\n      (∀ x ∈ S, -x ∈ S) ∧\n      Function.Injective f ∧\n      (∀ u v : Fin n, G.Adj u v ↔ f u - f v ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The invariant $\\eta(G)$ is the least order $|\\Gamma|$ among all such finite abelian hosts. The invariant $\\eta_{\\mathrm{cyc}}(G)$ is the least order among such hosts with $\\Gamma$ cyclic. Both minima exist because sufficiently large finite cyclic groups contain Sidon sets of any prescribed finite size.",
+      "id": "minimum-orders",
+      "lean_fragment": "let abelianOrders := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    {m : ℕ | ∃ (A : Type) (addGroup : AddCommGroup A),\n      Finite A ∧ Nat.card A = m ∧ isHost n G A addGroup}\n  let cyclicOrders := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    {m : ℕ | 0 < m ∧ isHost n G (ZMod m) inferInstance}\n  ∃ C : ℕ, 0 < C ∧\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ∃ a b : ℕ,\n        IsLeast (abelianOrders n G) a ∧\n        IsLeast (cyclicOrders n G) b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an absolute constant $C>0$ such that\n$$\\frac{\\eta_{\\mathrm{cyc}}(G)}{\\eta(G)}\\le C$$\nfor every finite simple graph $G$?",
+      "id": "universal-upper-bound",
+      "lean_fragment": "∃ C : ℕ, 0 < C ∧\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ∃ a b : ℕ,\n        IsLeast (abelianOrders n G) a ∧\n        IsLeast (cyclicOrders n G) b ∧\n        b ≤ C * a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5dd1ede07d66e809dd8a9017e7b33e3a26e74229",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes uniform boundedness of the ratio of the smallest cyclic host order to the smallest abelian host order. It defines both attained minima and quantifies one positive factor for all finite simple graphs.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed Problem Four in the open problems section of the first version. They report four thirds as the largest ratio in their census of connected graphs on two to seven vertices.",
+      "motivation": "Every finite simple graph has an induced embedding into some finite cyclic Cayley graph. The question measures how much insisting on a cyclic host can increase the smallest possible group order.",
+      "statement": "Does there exist an absolute constant $C>0$ such that\n$$\\frac{\\eta_{\\mathrm{cyc}}(G)}{\\eta(G)}\\le C$$\nfor every finite simple graph $G$?",
+      "title": "Is the ratio of minimum cyclic to abelian Cayley host orders bounded?"
+    },
+    "zh": {
+      "contribution": "本目标分别定义可达到的最小循环宿主阶与最小阿贝尔宿主阶，形式化两者之比是否能由同一个正数统一控制，覆盖所有有限简单图。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 在论文第一版第九节第四题提出此问。作者普查了二至七个顶点的连通图，报告最大比值为三分之四。",
+      "motivation": "每个有限简单图都能诱导嵌入某个有限循环群的凯莱图。这个问题关注把宿主群限为循环群后，所需的最小群阶最多会增加多少倍。",
+      "statement": "是否存在绝对常数 $C>0$，使得对每个有限简单图 $G$ 都有\n$$\\frac{\\eta_{\\mathrm{cyc}}(G)}{\\eta(G)}\\le C\\;?$$",
+      "title": "最小循环凯莱宿主阶数与最小阿贝尔凯莱宿主阶数之比是否有界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142132-2809-BoundedRatioOfCyclicAndAbelianCayleyHostOrders",
+  "review_scope": {
+    "boundary_cases": "The trivial group is allowed and the empty connection set yields the required host for empty and single vertex graphs. Equal vertices satisfy the biconditional because neither side expresses a loop.",
+    "correspondence": {
+      "conclusion": "The Lean target asserts that the cyclic minimum is at most a single positive natural factor times the abelian minimum for every input graph.",
+      "correspondence": "Every finite vertex set can be relabelled by an initial segment. The denominator is positive and rounding up a positive real bound preserves boundedness, so the ratio question and the natural product inequality are equivalent.",
+      "definitions": "Definitions of both minima and induced embedding are from page one. Page three provides the additive Cayley graph convention, including closure under negation and exclusion of zero.",
+      "hypotheses": "The input is any finite simple graph. Hosts use finite additive abelian groups and may be disconnected. The cyclic minimum further requires a cyclic host group.",
+      "reviewer": "site-review-zZtIS7wLwzMwT7iK6xHXZ4iin8bikWL1cGIrPxpsVJE",
+      "scope": "The source is Section Nine, Problem Four, of the first version by Rigobert Fokam Souop and Laurent Bitjoka. The census and the separate square grid theorem cover restricted classes.",
+      "source_statement": "Problem Four on page fifteen asks whether the minimum cyclic Cayley host order divided by the minimum abelian Cayley host order is bounded over finite simple graphs."
+    },
+    "dependencies": "The Lean file imports Mathlib and defines its own host predicates. The source correspondence uses Definition One dot One, the conventions and difference criterion in Section Two, and Problem Four.",
+    "domains": "The input ranges over finite simple graphs with no connectivity restriction. The abelian and cyclic candidate orders have the full domains stated in Definition One dot One.",
+    "nonvacuity": "Sidon sets in sufficiently large cyclic groups give a host for every finite graph. The natural order minima are attained, and the abelian minimum is positive.",
+    "preparer": "site-publication-5dd1ede07d66e809dd8a9017e7b33e3a26e74229",
+    "reviewer": "site-review-zZtIS7wLwzMwT7iK6xHXZ4iin8bikWL1cGIrPxpsVJE",
+    "source_sha256": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460",
+    "target_digest": "adb345902d30c5f3a2f7d0c7fb52a2854f860500d03c2308501ecd8ecc31a496"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Nine, Problem Four, page fifteen",
+    "path": "README.md",
+    "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka posed the question in the open problems section. They report four thirds as the largest ratio in their census of connected graphs on at most seven vertices.",
+    "revision": "5dd1ede07d66e809dd8a9017e7b33e3a26e74229",
+    "sha256": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460"
+  },
+  "source_digest": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460",
+  "sources": {
+    "README.md": {
+      "sha256": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isHost := fun (n : ℕ) (G : SimpleGraph (Fin n)) (A : Type)\n      (addGroup : AddCommGroup A) =>\n    letI : AddCommGroup A := addGroup\n    ∃ (S : Set A) (f : Fin n → A),\n      0 ∉ S ∧\n      (∀ x ∈ S, -x ∈ S) ∧\n      Function.Injective f ∧\n      (∀ u v : Fin n, G.Adj u v ↔ f u - f v ∈ S)\n  let abelianOrders := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    {m : ℕ | ∃ (A : Type) (addGroup : AddCommGroup A),\n      Finite A ∧ Nat.card A = m ∧ isHost n G A addGroup}\n  let cyclicOrders := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    {m : ℕ | 0 < m ∧ isHost n G (ZMod m) inferInstance}\n  ∃ C : ℕ, 0 < C ∧\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ∃ a b : ℕ,\n        IsLeast (abelianOrders n G) a ∧\n        IsLeast (cyclicOrders n G) b ∧\n        b ≤ C * a\n",
+    "state": "preparing",
+    "target_digest": "adb345902d30c5f3a2f7d0c7fb52a2854f860500d03c2308501ecd8ecc31a496"
+  },
+  "target_id": "proposition"
+}

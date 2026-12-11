@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty connection set is allowed. The definition permits disconnected host graphs because it imposes no generation requirement on the connection set.",
+      "clause": "host-conventions",
+      "conclusion": "The closure predicate gives equality with the negated set because negation is an involution. The difference rule then gives an undirected loopless graph.",
+      "definitions": "The group is additive and abelian. A Cayley edge is determined by whether the difference of two group elements belongs to the connection set.",
+      "dependencies": "Mathlib supplies the additive commutative group operations and set membership. The target spells out the Cayley adjacency condition.",
+      "hypotheses": "The conditions on the connection set exclude zero and require closure under negation. The surrounding order predicates supply finiteness of the host group.",
+      "nonvacuity": "The trivial group with the empty connection set satisfies both admissibility conditions. This defines a valid host graph and gives an embedding when the input has at most one vertex.",
+      "quantifiers": "For each candidate host group the connection set may be chosen anew. Closure is required for every member of that set.",
+      "scope_and_credit": "The connection set and Cayley conventions come from Section Two on page three of the original paper by Rigobert Fokam Souop and Laurent Bitjoka.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal vertices, simplicity excludes an input self loop and the group difference is zero. At distinct vertices the formula is exactly the paper definition.",
+      "clause": "induced-embedding",
+      "conclusion": "The two implications in the adjacency equivalence preserve edges and reflect edges, so the image is an induced subgraph.",
+      "definitions": "The vertex map is an injection into the host group. The biconditional compares adjacency in the input graph with membership of the image difference in the connection set.",
+      "dependencies": "The target uses Mathlib simple graph adjacency and function injectivity. The paper gives the equivalent difference criterion in Lemma Two dot One.",
+      "hypotheses": "The input is a simple graph and the connection set omits zero. These hypotheses make the two sides of the adjacency equivalence false at equal vertices.",
+      "nonvacuity": "A Sidon labelling gives distinct differences for distinct oriented pairs. Choosing the edge differences as the connection set gives the required induced embedding in a suitable finite cyclic group.",
+      "quantifiers": "Each candidate embedding comprises a choice of connection set and vertex map. The adjacency condition ranges over every pair of input vertices.",
+      "scope_and_credit": "Definition One dot One on page one defines induced embedding. Section Two on page three identifies host adjacency in terms of differences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph and the graph with one vertex both embed in the trivial group with the empty connection set. Both order sets therefore have minimum one in these cases.",
+      "clause": "minimum-orders",
+      "conclusion": "Each least element is a member of its own order set and bounds all members from below. Thus both values are attained minima, with the abelian value at most the cyclic one.",
+      "definitions": "The abelian order is the group cardinality. The additive residue group at a positive modulus has order equal to that modulus and represents every finite cyclic group up to isomorphism.",
+      "dependencies": "Mathlib provides finite types, natural cardinality, residue groups and least elements. An isomorphism transports a connection set and the vertex injection without changing the order.",
+      "hypotheses": "Finiteness is explicit in the abelian order set. A positive modulus ensures that the residue group is finite, and every host in either class is nonempty.",
+      "nonvacuity": "The paper explains that sufficiently large cyclic groups supply Sidon labellings for any finite vertex count. This supplies orders for both sets, and well ordering gives their minima.",
+      "quantifiers": "For each graph the abelian order set ranges over every finite additive abelian group with a suitable connection set and induced embedding. The cyclic order set ranges over all positive moduli.",
+      "scope_and_credit": "These are the group and connection set minima of Definition One dot One. The census and the grid theorem concern particular cases of the same invariants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph has both minima equal to one, so any positive natural bound covers it. Disconnected inputs remain within the quantifier, as do arbitrarily large graphs.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Multiplication by the positive abelian minimum turns the real ratio bound into the product inequality displayed in Lean. A positive real bound can be rounded up to a positive integer, which preserves all inequalities.",
+      "definitions": "Relabelling the vertices by an initial finite segment preserves all eligible host orders. The first minimum is the abelian denominator and the second is the cyclic numerator.",
+      "dependencies": "The statement uses only the preceding host and order definitions and Mathlib. The sign of the denominator justifies the inequality direction when clearing it.",
+      "hypotheses": "The graph is finite and simple. The target imposes no connectedness, graph size, degree, or grid restriction. The abelian minimum is positive because a group contains its identity.",
+      "nonvacuity": "The minimum witnesses exist independently of boundedness by the Sidon set argument and well ordering. The statement asks for one bound across all these well defined ratios.",
+      "quantifiers": "A single positive natural number is chosen before the vertex count and graph. The two least orders are quantified inside the graph quantifier and are uniquely determined by that graph.",
+      "scope_and_credit": "The proposition is the affirmative direction of the independent Problem Four in Section Nine on page fifteen. The authors report a finite census maximum of four thirds, which motivates the question and leaves general boundedness open in this version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf56423caa4b7753783e53700cb292a1950d51bef75fbd48c3c5514b473b64ba",
+  "repository": "lean4human/L4H-20261211-142132-2809-BoundedRatioOfCyclicAndAbelianCayleyHostOrders",
+  "reviewer_operation": "site-review-zZtIS7wLwzMwT7iK6xHXZ4iin8bikWL1cGIrPxpsVJE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition One dot One on page one and Section Two on page three give the full host and induced embedding definitions, and Problem Four on page fifteen gives the universal ratio question. The frozen manuscript states each of these ingredients, with the two minimum orders taken over the corresponding full classes. The clause anchors cover choice of connection set, injectivity and both adjacency implications, existence and attainment of both minima, graph scope, and the single uniform upper factor. The census is supporting context for the question. The separate grid result covers its own family.",
+  "source_digest": "50472148872236408ee4a1f61353d1335b1a38da268c64ffe28f7cc93521a460",
+  "target_id": "proposition"
+}
